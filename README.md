@@ -67,4 +67,4 @@ If you find this repository useful, consider giving it a ★ - it helps others d
 
 ---
 
-*Let's Connect: https://sharadverma.carrd.co/*
+*Let's Connect: https://sharadverma.vercel.app/links*
