@@ -1,0 +1,52 @@
+name: Lint
+
+on:
+  pull_request:
+    paths:
+      - "shell-scripts/**"
+      - "python-scripts/**"
+      - ".github/workflows/lint.yml"
+  push:
+    branches: [main]
+    paths:
+      - "shell-scripts/**"
+      - "python-scripts/**"
+      - ".github/workflows/lint.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Syntax check (bash -n)
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            echo "Checking syntax: $f"
+            bash -n "$f" || status=1
+          done < <(find shell-scripts -name '*.sh' -print0)
+          exit $status
+
+      - name: ShellCheck
+        # Only fails on warnings and errors (not style/info notes).
+        # Change to --severity=style later to be stricter.
+        run: find shell-scripts -name '*.sh' -print0 | xargs -0 -r shellcheck --severity=warning
+
+  ruff:
+    name: Ruff (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ruff check
+        uses: astral-sh/ruff-action@v3
+        with:
+          src: python-scripts
