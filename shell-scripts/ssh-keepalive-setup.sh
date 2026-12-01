@@ -274,7 +274,8 @@ setup_client() {
     fi
 
     # 6. Backup (stop if backup fails)
-    local BACKUP="$CONFIG.backup.$(date +%Y%m%d_%H%M%S)"
+    local BACKUP
+    BACKUP="$CONFIG.backup.$(date +%Y%m%d_%H%M%S)"
     if ! cp -p "$CONFIG" "$BACKUP" 2>/dev/null; then
         err "Could not create a backup of $CONFIG. Stopping to keep your file safe."
         CLIENT_STATUS="FAILED (backup failed)"
@@ -370,7 +371,8 @@ setup_server() {
     fi
 
     # 4. Backup (stop if backup fails)
-    local BACKUP="$SSHD.backup.$(date +%Y%m%d_%H%M%S)"
+    local BACKUP
+    BACKUP="$SSHD.backup.$(date +%Y%m%d_%H%M%S)"
     if ! $SUDO cp -p "$SSHD" "$BACKUP"; then
         err "Could not create a backup of $SSHD. Stopping to keep your server safe."
         SERVER_STATUS="FAILED (backup failed)"
